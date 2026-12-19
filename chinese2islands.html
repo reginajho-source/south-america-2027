@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界盡頭的雙島奇蹟：復活節島和加拉巴哥｜Regina’s Slow Journeys</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --primary: #1F4E3D;
+      --primary-light: #E8F0EC;
+      --accent: #B87D4B;
+      --text: #2C2C2C;
+      --muted: #666666;
+      --border: #E5E0D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    h1, h2, h3, .serif { font-family: 'Noto Serif TC', serif; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .brand { font-weight: 700; color: var(--primary); text-decoration: none; font-size: 1.05rem; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero */
+    header {
+      max-width: 960px; margin: 0 auto; padding: 4.5rem 5% 3.5rem;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 0.9rem; letter-spacing: 0.08em; color: var(--accent);
+      font-weight: 500; margin-bottom: 0.5rem;
+    }
+    .motto {
+      display: inline-block; font-style: italic; color: var(--primary);
+      background: var(--primary-light); padding: 0.25rem 0.9rem;
+      border-radius: 999px; font-size: 0.85rem; margin-bottom: 1.5rem;
+    }
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--primary);
+      line-height: 1.35; margin-bottom: 1.25rem;
+    }
+    .lead {
+      max-width: 720px; margin: 0 auto 1.75rem; font-size: 1.08rem; color: #444;
+    }
+    .tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .tag {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.85rem; color: var(--muted);
+    }
+    .btn-primary {
+      display: inline-block; background: var(--primary); color: #fff;
+      text-decoration: none; padding: 0.85rem 1.8rem; border-radius: 8px;
+      font-weight: 500; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #163A2D; }
+
+    /* Sections */
+    section { max-width: 1140px; margin: 0 auto; padding: 3.5rem 5%; }
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .section-header p { color: var(--muted); }
+
+    /* Highlights Grid */
+    .highlights-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .highlight-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.6rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+    .highlight-badge {
+      display: inline-block; font-size: 0.8rem; color: var(--accent);
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .highlight-card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.75rem; }
+    .highlight-card p { font-size: 0.95rem; color: #4A4A4A; }
+
+    /* Split Map & Itinerary */
+    .split-layout {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: start;
+    }
+    .map-container {
+      position: sticky; top: 80px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    #map { height: 480px; width: 100%; }
+    .map-caption {
+      padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--muted);
+      background: #F4F1EA; border-top: 1px solid var(--border);
+    }
+
+    .itinerary-list { display: flex; flex-direction: column; gap: 1rem; }
+    .day-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); border-radius: 10px;
+      padding: 1.25rem 1.4rem; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .day-card:hover, .day-card.active {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(31, 78, 61, 0.12);
+      border-left-color: var(--accent);
+      background: #FCFDFB;
+    }
+    .day-meta {
+      font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;
+    }
+    .day-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 0.2rem; }
+    .day-en { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .day-desc { font-size: 0.95rem; color: #3D3D3D; }
+    .day-desc a { color: var(--primary); text-decoration: underline; }
+    .day-note {
+      margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border);
+      font-size: 0.88rem; color: #555;
+    }
+
+    /* Budget Calculator */
+    .budget-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem; margin-bottom: 2.5rem;
+    }
+    .budget-box h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .budget-intro { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .budget-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .budget-item:last-of-type { border-bottom: none; }
+    .budget-left { display: flex; gap: 0.85rem; align-items: flex-start; }
+    .budget-left input[type="checkbox"] {
+      margin-top: 0.35rem; width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;
+    }
+    .budget-title { font-weight: 700; color: var(--text); font-size: 1rem; }
+    .budget-detail { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+    .budget-price {
+      font-weight: 700; color: var(--primary); white-space: nowrap; text-align: right; font-size: 0.98rem;
+    }
+    .budget-total-bar {
+      margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--primary-light);
+      border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .total-label { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+    .total-amount { font-family: 'Noto Serif TC', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .budget-footnote { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+
+    /* Tips */
+    .tips-box {
+      background: #F4F1EA; border-radius: 14px; padding: 2rem; margin-bottom: 2.5rem;
+    }
+    .tips-box h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 1rem; }
+    .tips-list { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .tips-list li { font-size: 0.95rem; color: #3D3D3D; }
+
+    /* Footer / CTA */
+    footer {
+      background: var(--primary); color: #FAF8F5; padding: 4rem 5%; text-align: center;
+    }
+    .footer-inner { max-width: 760px; margin: 0 auto; }
+    .footer-quote { font-family: 'Noto Serif TC', serif; font-size: 1.25rem; margin-bottom: 1rem; }
+    .footer-sub { color: #D5E2DC; margin-bottom: 2rem; font-size: 0.98rem; }
+    .cta-card {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px; padding: 1.8rem; text-align: left; margin-bottom: 1.5rem;
+    }
+    .cta-card h4 { font-size: 1.15rem; margin-bottom: 0.75rem; color: #fff; }
+    .cta-card p { font-size: 0.94rem; color: #E6EFEA; margin-bottom: 0.65rem; }
+    .disclaimer { font-size: 0.8rem; color: #A9C2B7; }
+
+    @media (max-width: 860px) {
+      .split-layout { grid-template-columns: 1fr; }
+      .map-container { position: relative; top: 0; }
+      #map { height: 340px; }
+      .budget-item { flex-direction: column; }
+      .budget-price { text-align: left; padding-left: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand">Regina’s Slow Journeys</a>
+    <div class="nav-links">
+      <a href="#highlights">四大亮點</a>
+      <a href="#itinerary-map">地圖與每日行程</a>
+      <a href="#budget">預算與叮嚀</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="eyebrow">Regina’s 2027 South America & Beyond — Looking for kindred spirits.</div>
+    <div class="motto">Freely, Together.</div>
+    <h1>世界盡頭的雙島奇蹟：復活節島和加拉巴哥</h1>
+    <p class="lead">
+      向南啟程，再一路向北走進太平洋深處：從巴塔哥尼亞的百內國家公園、智利彩色山城、復活節島摩艾日出、赤道山城基多、加拉巴哥無人島生態遊艇，到巴拿馬運河老城，一趟不趕路、不苦行的深度慢遊。
+    </p>
+    <div class="tags">
+      <span class="tag">Slow Journey: Chile, Galápagos & Panama</span>
+      <span class="tag">不趕路慢遊</span>
+      <span class="tag">百內國家公園</span>
+      <span class="tag">智利彩色山城</span>
+      <span class="tag">復活節島摩艾日出</span>
+      <span class="tag">加拉巴哥遊艇跳島</span>
+      <span class="tag">巴拿馬運河與老城</span>
+    </div>
+    <a href="#itinerary-map" class="btn-primary">瀏覽互動地圖與每日行程</a>
+  </header>
+
+  <section id="highlights">
+    <div class="section-header">
+      <h2>四大旅程亮點</h2>
+      <p>少一點趕路，多一點凝視。每一站都是為小團體量身挑選的深度體驗。</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card">

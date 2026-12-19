@@ -9,236 +9,227 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com" />
   <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --primary: #1F4E3D;
-      --primary-light: #E8F0EC;
-      --accent: #B87D4B;
-      --text: #2C2C2C;
-      --muted: #666666;
-      --border: #E5E0D8;
-    }
+    :root { --bg: #FAF8F5; --surface: #FFFFFF; --primary: #1F4E3D; --primary-light: #E8F0EC; --accent: #B87D4B; --text: #2C2C2C; --muted: #666666; --border: #E5E0D8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-    }
+    body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
     h1, h2, h3, .serif { font-family: 'Noto Serif TC', serif; }
-
-    nav {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(250, 248, 245, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 5%;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 0.5rem;
-    }
+    nav { position: sticky; top: 0; z-index: 1000; background: rgba(250,248,245,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0.9rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
     .brand { font-weight: 700; color: var(--primary); text-decoration: none; font-size: 1.05rem; }
     .nav-links { display: flex; gap: 1.5rem; }
-    .nav-links a {
-      text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 500;
-      transition: color 0.2s;
-    }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 500; }
     .nav-links a:hover { color: var(--primary); }
-
-    header {
-      max-width: 960px; margin: 0 auto; padding: 4.5rem 5% 3.5rem;
-      text-align: center;
-    }
-    .eyebrow {
-      font-size: 0.9rem; letter-spacing: 0.08em; color: var(--accent);
-      font-weight: 500; margin-bottom: 0.5rem;
-    }
-    .motto {
-      display: inline-block; font-style: italic; color: var(--primary);
-      background: var(--primary-light); padding: 0.25rem 0.9rem;
-      border-radius: 999px; font-size: 0.85rem; margin-bottom: 1.5rem;
-    }
-    header h1 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--primary);
-      line-height: 1.35; margin-bottom: 1.25rem;
-    }
-    .lead {
-      max-width: 720px; margin: 0 auto 1.75rem; font-size: 1.08rem; color: #444;
-    }
-    .tags {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-    .tag {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.85rem; color: var(--muted);
-    }
-    .btn-primary {
-      display: inline-block; background: var(--primary); color: #fff;
-      text-decoration: none; padding: 0.85rem 1.8rem; border-radius: 8px;
-      font-weight: 500; transition: background 0.2s;
-    }
-    .btn-primary:hover { background: #163A2D; }
-
-    section { max-width: 1140px; margin: 0 auto; padding: 3.5rem 5%; }
-    .section-header { text-align: center; margin-bottom: 2.5rem; }
-    .section-header h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.5rem; }
+    header { max-width: 960px; margin: 0 auto; padding: 4rem 5% 3rem; text-align: center; }
+    .eyebrow { font-size: 0.9rem; letter-spacing: 0.08em; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+    .motto { display: inline-block; font-style: italic; color: var(--primary); background: var(--primary-light); padding: 0.25rem 0.9rem; border-radius: 999px; font-size: 0.85rem; margin-bottom: 1.5rem; }
+    header h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--primary); line-height: 1.35; margin-bottom: 1.25rem; }
+    .lead { max-width: 720px; margin: 0 auto 1.75rem; font-size: 1.05rem; color: #444; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    .tag { background: var(--surface); border: 1px solid var(--border); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.85rem; color: var(--muted); }
+    .btn-primary { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 0.85rem 1.8rem; border-radius: 8px; font-weight: 500; }
+    section { max-width: 1140px; margin: 0 auto; padding: 3rem 5%; }
+    .section-header { text-align: center; margin-bottom: 2.2rem; }
+    .section-header h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.4rem; }
     .section-header p { color: var(--muted); }
-
-    .highlights-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-    .highlight-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.6rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
-    }
-    .highlight-badge {
-      display: inline-block; font-size: 0.8rem; color: var(--accent);
-      font-weight: 700; margin-bottom: 0.5rem;
-    }
-    .highlight-card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.75rem; }
-    .highlight-card p { font-size: 0.95rem; color: #4A4A4A; }
-
-    .split-layout {
-      display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: start;
-    }
-    .map-container {
-      position: sticky; top: 80px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    }
+    .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,0.03); }
+    .highlight-badge { display: inline-block; font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; }
+    .highlight-card h3 { font-size: 1.18rem; color: var(--primary); margin-bottom: 0.65rem; }
+    .highlight-card p { font-size: 0.94rem; color: #4A4A4A; }
+    .split-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: start; }
+    .map-container { position: sticky; top: 80px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
     #map { height: 480px; width: 100%; }
-    .map-caption {
-      padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--muted);
-      background: #F4F1EA; border-top: 1px solid var(--border);
-    }
-
+    .map-caption { padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--muted); background: #F4F1EA; border-top: 1px solid var(--border); }
     .itinerary-list { display: flex; flex-direction: column; gap: 1rem; }
-    .day-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-left: 4px solid var(--primary); border-radius: 10px;
-      padding: 1.25rem 1.4rem; cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-    }
-    .day-card:hover, .day-card.active {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(31, 78, 61, 0.12);
-      border-left-color: var(--accent);
-      background: #FCFDFB;
-    }
-    .day-meta {
-      font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem;
-    }
-    .day-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 0.2rem; }
-    .day-en { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.65rem; }
-    .day-desc { font-size: 0.95rem; color: #3D3D3D; }
+    .day-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 1.2rem 1.4rem; cursor: pointer; transition: 0.15s; }
+    .day-card:hover, .day-card.active { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(31,78,61,0.12); border-left-color: var(--accent); background: #FCFDFB; }
+    .day-meta { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .day-card h3 { font-size: 1.12rem; color: var(--primary); margin-bottom: 0.15rem; }
+    .day-en { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .day-desc { font-size: 0.94rem; color: #3D3D3D; }
     .day-desc a { color: var(--primary); text-decoration: underline; }
-    .day-note {
-      margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border);
-      font-size: 0.88rem; color: #555;
-    }
-
-    .budget-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 2rem; margin-bottom: 2.5rem;
-    }
-    .budget-box h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.5rem; }
-    .budget-intro { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem; }
-    .budget-item {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border);
-    }
-    .budget-item:last-of-type { border-bottom: none; }
+    .day-note { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--border); font-size: 0.86rem; color: #555; }
+    .budget-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; margin-bottom: 2.2rem; }
+    .budget-box h3 { font-size: 1.38rem; color: var(--primary); margin-bottom: 0.4rem; }
+    .budget-intro { font-size: 0.94rem; color: var(--muted); margin-bottom: 1.4rem; }
+    .budget-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--border); }
     .budget-left { display: flex; gap: 0.85rem; align-items: flex-start; }
-    .budget-left input[type="checkbox"] {
-      margin-top: 0.35rem; width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;
-    }
-    .budget-title { font-weight: 700; color: var(--text); font-size: 1rem; }
-    .budget-detail { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
-    .budget-price {
-      font-weight: 700; color: var(--primary); white-space: nowrap; text-align: right; font-size: 0.98rem;
-    }
-    .budget-total-bar {
-      margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--primary-light);
-      border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 0.5rem;
-    }
-    .total-label { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
-    .total-amount { font-family: 'Noto Serif TC', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
-    .budget-footnote { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
-
-    .tips-box {
-      background: #F4F1EA; border-radius: 14px; padding: 2rem; margin-bottom: 2.5rem;
-    }
-    .tips-box h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 1rem; }
-    .tips-list { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; }
-    .tips-list li { font-size: 0.95rem; color: #3D3D3D; }
-
-    footer {
-      background: var(--primary); color: #FAF8F5; padding: 4rem 5%; text-align: center;
-    }
+    .budget-left input[type="checkbox"] { margin-top: 0.35rem; width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    .budget-title { font-weight: 700; color: var(--text); font-size: 0.98rem; }
+    .budget-detail { font-size: 0.87rem; color: var(--muted); margin-top: 0.2rem; }
+    .budget-price { font-weight: 700; color: var(--primary); white-space: nowrap; text-align: right; font-size: 0.96rem; }
+    .budget-total-bar { margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--primary-light); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .total-label { font-weight: 700; color: var(--primary); font-size: 1.08rem; }
+    .total-amount { font-family: 'Noto Serif TC', serif; font-size: 1.45rem; font-weight: 700; color: var(--primary); }
+    .budget-footnote { font-size: 0.84rem; color: var(--muted); margin-top: 1rem; }
+    .tips-box { background: #F4F1EA; border-radius: 14px; padding: 1.8rem 2rem; }
+    .tips-box h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 0.9rem; }
+    .tips-list { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .tips-list li { font-size: 0.94rem; color: #3D3D3D; }
+    footer { background: var(--primary); color: #FAF8F5; padding: 3.5rem 5%; text-align: center; }
     .footer-inner { max-width: 760px; margin: 0 auto; }
-    .footer-quote { font-family: 'Noto Serif TC', serif; font-size: 1.25rem; margin-bottom: 1rem; }
-    .footer-sub { color: #D5E2DC; margin-bottom: 2rem; font-size: 0.98rem; }
-    .cta-card {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px; padding: 1.8rem; text-align: left; margin-bottom: 1.5rem;
-    }
-    .cta-card h4 { font-size: 1.15rem; margin-bottom: 0.75rem; color: #fff; }
-    .cta-card p { font-size: 0.94rem; color: #E6EFEA; margin-bottom: 0.65rem; }
+    .footer-quote { font-family: 'Noto Serif TC', serif; font-size: 1.2rem; margin-bottom: 0.8rem; }
+    .footer-sub { color: #D5E2DC; margin-bottom: 1.8rem; font-size: 0.96rem; }
+    .cta-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 1.6rem; text-align: left; margin-bottom: 1.4rem; }
+    .cta-card h4 { font-size: 1.12rem; margin-bottom: 0.7rem; color: #fff; }
+    .cta-card p { font-size: 0.93rem; color: #E6EFEA; margin-bottom: 0.6rem; }
     .disclaimer { font-size: 0.8rem; color: #A9C2B7; }
-
-    @media (max-width: 860px) {
-      .split-layout { grid-template-columns: 1fr; }
-      .map-container { position: relative; top: 0; }
-      #map { height: 340px; }
-      .budget-item { flex-direction: column; }
-      .budget-price { text-align: left; padding-left: 1.85rem; }
-    }
+    @media (max-width: 860px) { .split-layout { grid-template-columns: 1fr; } .map-container { position: relative; top: 0; } #map { height: 340px; } .budget-item { flex-direction: column; } .budget-price { text-align: left; padding-left: 1.85rem; } }
   </style>
 </head>
 <body>
-
   <nav>
     <a href="#" class="brand">Regina’s Slow Journeys</a>
-    <div class="nav-links">
-      <a href="#highlights">四大亮點</a>
-      <a href="#itinerary-map">地圖與每日行程</a>
-      <a href="#budget">預算與叮嚀</a>
-    </div>
+    <div class="nav-links"><a href="#highlights">四大亮點</a><a href="#itinerary-map">地圖與每日行程</a><a href="#budget">預算與叮嚀</a></div>
   </nav>
-
   <header>
     <div class="eyebrow">Regina’s 2027 South America & Beyond — Looking for kindred spirits.</div>
     <div class="motto">Freely, Together.</div>
     <h1>世界盡頭的雙島奇蹟：復活節島和加拉巴哥</h1>
-    <p class="lead">
-      向南啟程，再一路向北走進太平洋深處：從巴塔哥尼亞的百內國家公園、智利彩色山城、復活節島摩艾日出、赤道山城基多、加拉巴哥無人島生態遊艇，到巴拿馬運河老城，一趟不趕路、不苦行的深度慢遊。
-    </p>
+    <p class="lead">向南啟程，再一路向北走進太平洋深處：從巴塔哥尼亞的百內國家公園、智利彩色山城、復活節島摩艾日出、赤道山城基多、加拉巴哥無人島生態遊艇，到巴拿馬運河老城，一趟不趕路、不苦行的深度慢遊。</p>
     <div class="tags">
-      <span class="tag">Slow Journey: Chile, Galápagos & Panama</span>
-      <span class="tag">不趕路慢遊</span>
-      <span class="tag">百內國家公園</span>
-      <span class="tag">智利彩色山城</span>
-      <span class="tag">復活節島摩艾日出</span>
-      <span class="tag">加拉巴哥遊艇跳島</span>
-      <span class="tag">巴拿馬運河與老城</span>
+      <span class="tag">Slow Journey: Chile, Galápagos & Panama</span><span class="tag">不趕路慢遊</span><span class="tag">百內國家公園</span><span class="tag">智利彩色山城</span><span class="tag">復活節島摩艾日出</span><span class="tag">加拉巴哥遊艇跳島</span><span class="tag">巴拿馬運河與老城</span>
     </div>
     <a href="#itinerary-map" class="btn-primary">瀏覽互動地圖與每日行程</a>
   </header>
-
   <section id="highlights">
-    <div class="section-header">
-      <h2>四大旅程亮點</h2>
-      <p>少一點趕路，多一點凝視。每一站都是為小團體量身挑選的深度體驗。</p>
-    </div>
+    <div class="section-header"><h2>四大旅程亮點</h2><p>少一點趕路，多一點凝視。每一站都是為小團體量身挑選的深度體驗。</p></div>
     <div class="highlights-grid">
-      <div class="highlight-card">
-        <span class="highlight-badge">加拉巴哥海龜</span>
-        <h3>加拉巴哥生態方舟</h3>
-        <p>6 天 5 夜加拉巴哥：三座無人島 16 人遊艇跳島，與藍腳鰹鳥、海獅、陸鬣蜥同行，並在清澈海域浮潛。</p>
+      <div class="highlight-card"><span class="highlight-badge">加拉巴哥海龜</span><h3>加拉巴哥生態方舟</h3><p>6 天 5 夜加拉巴哥：三座無人島 16 人遊艇跳島，與藍腳鰹鳥、海獅、陸鬣蜥同行，並在清澈海域浮潛。</p></div>
+      <div class="highlight-card"><span class="highlight-badge">復活節島摩艾石像</span><h3>復活節島千年謎團</h3><p>兩日全島精華小團導覽，加上 Ahu Tongariki 15 尊摩艾日出，並多留幾天島上慢活。</p></div>
+      <div class="highlight-card"><span class="highlight-badge">基多與智利城市風光</span><h3>赤道山城與智利彩繪海岸</h3><p>基多世界中心與赤道紀念碑；智利瓦爾帕萊索彩色山城與比尼亞德爾馬花鐘海岸。</p></div>
+      <div class="highlight-card"><span class="highlight-badge">智利巴塔哥尼亞的麥哲倫企鵝</span><h3>企鵝與冰河的巴塔哥尼亞</h3><p>到 Magdalena 島近看麥哲倫企鵝，再搭船遊覽 Balmaceda 與 Serrano 冰河，站在百內國家公園的山下，是智利最壯闊的一段。</p></div>
+    </div>
+  </section>
+  <section id="itinerary-map">
+    <div class="section-header"><h2>航線地圖與每日行程</h2><p>點擊任一行程卡片，地圖會飛往該站點。</p></div>
+    <div class="split-layout">
+      <div class="map-container"><div id="map"></div><div class="map-caption">示意地圖（非精確比例）。點選行程或圖釘，查看位置。</div></div>
+      <div class="itinerary-list" id="itineraryList"></div>
+    </div>
+  </section>
+  <section id="budget">
+    <div class="section-header"><h2>透明預算與行前提示</h2></div>
+    <div class="budget-box">
+      <h3>依段落自選預估費用（每人）</h3>
+      <p class="budget-intro">勾選你要參加的段落，下方會自動加總。各段費用已含該段的當地機票、住宿、活動與餐飲，長途／國際機票為選填（第一項，預設不勾選）。</p>
+      <div id="budgetItems"></div>
+      <div class="budget-total-bar"><span class="total-label">已選段落合計</span><span class="total-amount" id="totalDisplay">NT$0</span></div>
+      <p class="budget-footnote">長途／國際機票預設不計入（第一項為選填，約 NT$6–8 萬為從台北出發的概估）；持台灣護照者請另計厄瓜多簽證；每個人出發地不同（台北、雪梨等），請各自安排。若不參加某一段，該段的銜接機票也請自行規劃。金額皆為台幣估算（美元報價以 1 USD ≈ 32.5 TWD 換算），住宿以中等價位雙人房均攤。</p>
+    </div>
+    <div class="tips-box">
+      <h3>專屬行前貼心叮嚀</h3>
+      <ul class="tips-list">
+        <li><strong>基多海拔適應：</strong>抵達基多（約 2,850 公尺）後放慢腳步、多喝水。</li>
+        <li><strong>復活節島門票與表格：</strong>國家公園門票約 $80 USD，建議出發前線上購票並印出；另需填妥 FUI 入境申報表，備妥來回機票與住宿證明。</li>
+        <li><strong>厄瓜多簽證（台灣護照）：</strong>持台灣護照入境厄瓜多須先辦簽證，費用約 NT$16,000–21,000，請提早辦理並向官方確認最新規定；多數其他國籍免簽。</li>
+        <li><strong>加拉巴哥現金：</strong>公園門票加過境控制卡共約 $220–$225 USD，請備足額美金現鈔於機場繳納；厄瓜多與巴拿馬皆通用美金。</li>
+        <li><strong>百內方案不含住宿：</strong>GoChile 的五天四夜方案含導覽、接送與午餐，住宿需另訂；價格待向 GoChile 詢價。</li>
+        <li><strong>訂票時程：</strong>2026 年 12 月下旬到 Google Flights 查詢並鎖定聖地牙哥 ↔ 復活節島（約 11/19–11/23，前後彈性）最低價機票。</li>
+      </ul>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-quote">「這不只是一趟旅行，而是一次走進地球演化史與失落文明的對話。」</p>
+      <p class="footer-sub">若我們剛好在某個城市或島嶼交會，歡迎一起喝杯咖啡、包船跳島，或並肩看一場摩艾日出。</p>
+      <div class="cta-card">
+        <h4>Wander Freely with Regina｜路線交流與隨緣同行</h4>
+        <p>這是我為 2027 年十一月策劃的深度探索路線，可以獨旅，也可以和同頻率的旅伴一起共度。（例如加拉巴哥跳島、復活節島包車巡禮，或某頓晚餐）</p>
+        <p><strong>不綁全程：</strong>你可以只加入其中幾天，其餘時間各自精彩。</p>
+        <p><strong>共同微調：</strong>目前仍在微調航班與細節階段，若你有興趣或正好同時間在南美，歡迎私訊聊聊你的想法！</p>
+        <p style="margin-top: 1rem; font-weight: 700; color: #fff;">意者請洽 Regina HO</p>
       </div>
-      <div class="highlight-card">
+      <p class="disclaimer">實際行程、價格與航班以正式報名文件為準。</p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com"></script>
+  <script>
+    const itineraryData = [
+      { d: "11/10 (三) Day 1", t: "台北 ➔ 洛杉磯", e: "Taipei ➔ Los Angeles", c: [33.94, -118.41], desc: "跨洋航班抵達洛杉磯，入境休息或轉機過夜調時差，避免長途疲勞與航班延誤風險。" },
+      { d: "11/11 (四) Day 2", t: "洛杉磯 ➔ 智利聖地牙哥", e: "Los Angeles ➔ Santiago (overnight flight)", c: [33.94, -118.41], desc: "搭晚班機飛往南半球智利首都聖地牙哥（夜宿機上）。" },
+      { d: "11/12 (五) Day 3", t: "抵達聖地牙哥，Lastarria 文青街區", e: "Santiago ➔ Lastarria Welcome Dinner", c: [-33.44, -70.64], desc: "入住飯店休息、適應南半球時差，傍晚漫步藝文氣息濃厚的 Lastarria 街區，享用歡迎晚餐。" },
+      { d: "11/13 (六) Day 4", t: "飛往巴塔哥尼亞：聖地牙哥 ➔ 蓬塔阿雷納斯 ➔ 納塔萊斯港", e: "Fly to Patagonia: Santiago ➔ Punta Arenas ➔ Puerto Natales", c: [-51.73, -72.51], desc: "搭機南飛蓬塔阿雷納斯（Punta Arenas），轉乘巴士前往納塔萊斯港（Puerto Natales）入住，展開五天四夜巴塔哥尼亞行程（GoChile 百內與冰河方案：https://gochile.cl ）。方案不含住宿，需另行安排。" },
+      { d: "11/14 (日) Day 5", t: "百內國家公園全日遊", e: "Torres del Paine Full-Day Tour", c: [-50.94, -73.41], desc: "約 12 小時，含午餐盒：米洛東洞穴、Cerro Castillo、Sarmiento 湖觀景點、Salto Grande 瀑布、Pehoé 湖與 Grey 冰河海灘，傍晚約 19:30 返回納塔萊斯港。步行多為 15–30 分鐘短程。" },
+      { d: "11/15 (一) Day 6", t: "Balmaceda 與 Serrano 冰河遊船", e: "Balmaceda & Serrano Glaciers Cruise", c: [-51.42, -73.08], desc: "清晨約 07:30 出發，約 8 小時：搭船穿越峽灣欣賞 Balmaceda 冰河，登岸步行約 20 分鐘抵達 Serrano 冰河。午餐含在行程內，下午轉乘巴士前往蓬塔阿雷納斯。" },
+      { d: "11/16 (二) Day 7", t: "麥哲倫企鵝島與蓬塔阿雷納斯市區", e: "Magdalena Island Penguins & Punta Arenas", c: [-52.92, -70.58], desc: "清晨搭雙體船穿越麥哲倫海峽，登上 Magdalena 島企鵝自然保護區，近看 3–4 萬隻麥哲倫企鵝與歷史燈塔。午後蓬塔阿雷納斯市區導覽：Cerro de la Cruz、武器廣場、Nao Victoria 博物館。" },
+      { d: "11/17 (三) Day 8", t: "返回聖地牙哥", e: "Back to Santiago", c: [-33.45, -70.67], desc: "接送至蓬塔阿雷納斯機場，搭機返回聖地牙哥入住休息。" },
+      { d: "11/18 (四) Day 9", t: "歷史中心與前哥倫布藝術博物館", e: "Historic Center & Pre-Columbian Art Museum", c: [-33.44, -70.65], desc: "參觀武器廣場與聖地牙哥歷史中心，深入走訪智利前哥倫布藝術博物館，為古文明之旅暖身。", note: "本日與 Day 10 的日期，可依 12 月下旬 Google Flights 放票後最低價前後微調 1–2 天。" },
+      { d: "11/19 (五) Day 10", t: "飛向世界肚臍：聖地牙哥 ➔ 復活節島", e: "Fly to the Navel of the World｜Santiago ➔ Easter Island", c: [-27.15, -109.43], desc: "搭 LATAM 飛往太平洋孤島（約 5.5 小時），下午抵達 Hanga Roa 入住，傍晚到 Tahai 海岸欣賞第一場摩艾日落。五天四夜。", note: "必備手續：出發前填妥 FUI 入境申報表，備妥來回機票與住宿證明。考慮參加的 GetYourGuide 行程：兩次全日遊＋通加里基日出（$250）、乘船前往莫圖斯浮潛・鳥人路線（$90）。" },
+      { d: "11/20 (六) Day 11", t: "復活節島兩日巡禮（一）：鳥人村與面海七尊摩艾", e: "Two-Day Deep Dive (1)｜Birdman Village & Ahu Akivi", c: [-27.19, -109.44], desc: "參加在地專業導覽，探訪 Rano Kau 火山口與 Orongo 鳥人村遺跡，下午前往全島唯一面向大海的七尊摩艾 Ahu Akivi 與 Puna Pau 紅髮髻採石場。" },
+      { d: "11/21 (日) Day 12", t: "復活節島兩日巡禮（二）：摩艾工廠與 Anakena", e: "Two-Day Deep Dive (2)｜Moai Quarry & Anakena Beach", c: [-27.13, -109.29], desc: "走進摩艾誕生地 Rano Raraku 火山採石場，看數百尊未完成的巨石像散落山坡，再到氣勢磅礴的 Ahu Tongariki 15 尊站立摩艾，午後在椰林白沙的 Anakena 海灘放鬆。" },
+      { d: "11/22 (一) Day 13", t: "Ahu Tongariki 15 尊摩艾日出，自由慢遊", e: "Tongariki Sunrise ➔ Leisurely Stroll & Postcards", c: [-27.13, -109.28], desc: "清晨出發，迎接太平洋海平面升起的 15 尊摩艾日出。白天回 Hanga Roa 漫步、逛傳統市集，別忘了到復活節島郵局蓋專屬摩艾紀念郵戳。", note: "考慮參加：復活節島珊瑚礁浮潛之旅（GetYourGuide）" },
+      { d: "11/23 (二) Day 14", t: "返回智利本土：復活節島 ➔ 聖地牙哥", e: "Easter Island ➔ Santiago", c: [-33.45, -70.67], desc: "上午悠閒享用早餐、整理行囊，搭機飛返聖地牙哥，傍晚抵達後入住休息。" },
+      { d: "11/24 (三) Day 15", t: "瓦爾帕萊索纜車彩繪街區與花鐘海岸", e: "Valparaíso Funiculars & Viña del Mar Coast", c: [-33.05, -71.61], desc: "從聖地牙哥出發的一日遊（可預訂 GetYourGuide 導覽），搭乘世界遺產瓦爾帕萊索的百年山坡纜車、漫步塗鴉彩繪山城，順遊花園城市比尼亞德爾馬的海濱與花鐘。" },
+      { d: "11/25 (四) Day 16", t: "飛往基多", e: "Fly to Quito (SCL ➔ UIO)", c: [-0.22, -78.51], desc: "搭機北上飛往厄瓜多首都基多（通常經利馬或波哥大轉機）。入住飯店休息，溫和適應 2,850 公尺高海拔，多喝水並放慢腳步。" },
+      { d: "11/26 (五) Day 17", t: "基多世界遺產一日遊", e: "Quito Heritage Tour", c: [-0.002, -78.46], desc: "參加約 $95 的全包式一日遊：舊城區金箔教堂、麵包山聖母像、TelefériQo 纜車與赤道紀念碑。晚餐推薦舊城景觀餐廳 Hasta La Vuelta, Señor。", note: "考慮參加：GetYourGuide 基多一日遊（世界中心、纜車、舊城區）" },
+      { d: "11/27 (六) Day 18", t: "抵達聖克魯斯，尋找百年巨龜", e: "Santa Cruz Tortoises", c: [-0.74, -90.31], desc: "飛抵巴爾特拉島，導遊接機後經伊塔巴卡海峽前往聖克魯斯島，下午造訪高地巨龜保護區。入住阿約拉港並連住 5 晚，採用 Nature Galapagos 六天五夜方案（https://naturegalapagos.com ）：三次日間遊艇、旅館、導覽與浮潛裝備皆含（每人約 $1,649–$1,944，依人數與旅館等級；機票與公園費另計）。" },
+      { d: "11/28 (日) Day 19", t: "精品遊艇跳島（一）", e: "Yacht Hopping (1/3)", c: [-0.28, -90.55], desc: "搭 16 人座小型遊艇出海，如前往 Bartolomé 登高眺望雙月灣並與企鵝共游，含船上午餐與自然學家導覽，傍晚返回阿約拉港享用海鮮晚餐。", note: "三次遊艇日將從北西摩、南普拉薩、聖菲、巴托洛梅四島中擇三（依國家公園配額）。" },
+      { d: "11/29 (一) Day 20", t: "精品遊艇跳島（二）", e: "Yacht Hopping (2/3)", c: [-0.40, -90.29], desc: "前往北西摩島，近距離觀察藍腳鰹鳥求偶舞、軍艦鳥紅色喉囊與成群海獅，並在清澈海域浮潛。" },
+      { d: "11/30 (二) Day 21", t: "精品遊艇跳島（三）", e: "Yacht Hopping (3/3)", c: [-0.58, -90.17], desc: "前往南普拉薩島或聖塔菲島，欣賞陸鬣蜥與仙人掌森林，並與海龜及鰩魚共游。" },
+      { d: "12/1 (三) Day 22", t: "阿約拉港海灣與龜灣", e: "Bay Tour & Tortuga Bay", c: [-0.76, -90.34], desc: "不搭長途船的陸地日：上午海灣遊船與海獅共游、走訪達爾文研究站；午後沿平坦木棧道穿過仙人掌林，抵達龜灣（Tortuga Bay）的麵粉白沙灘。" },
+      { d: "12/2 (四) Day 23", t: "告別加拉巴哥，瓜亞基爾過境", e: "Guayaquil Transit (GPS ➔ GYE)", c: [-2.16, -79.88], desc: "上午搭機飛返瓜亞基爾，直接入住機場正對面的 Holiday Inn（步行可達，免拉車），養精蓄銳準備隔天飛往中美洲。" },
+      { d: "12/3 (五) Day 24", t: "飛往巴拿馬市", e: "Fly to Panama City (GYE ➔ PTY)", c: [8.97, -79.53], desc: "搭 Copa Airlines 直飛巴拿馬市（約 2 小時，可善用免費中停政策）。下午入住市區飯店，傍晚到海濱大道 Cinta Costera 散步，欣賞現代天際線。" },
+      { d: "12/4 (六) Day 25", t: "巴拿馬運河與生物多樣性博物館", e: "Panama Canal & Biomuseo", c: [9.00, -79.59], desc: "上午到 Miraflores 船閘看巨輪過閘與 IMAX 紀錄片；下午參觀 Frank Gehry 設計的彩色 Biomuseo。" },
+      { d: "12/5 (日) Day 26", t: "巴拿馬老城區慢遊與藝伎咖啡", e: "Casco Viejo & Geisha Coffee", c: [8.95, -79.54], desc: "漫步殖民風情的世界遺產老城區 Casco Viejo，走訪法國廣場與大教堂廣場，在質感咖啡館品嚐世界頂級的巴拿馬藝伎咖啡。" },
+      { d: "12/6 (一) Day 27", t: "巴拿馬市區彈性日", e: "Panama City Flex Day", c: [8.96, -79.55], desc: "依體力選擇加通湖生態遊船近距離看猴群，或輕鬆登上安康山（Cerro Ancón）俯瞰運河與新舊城區全景，下午整理返家行李。" },
+      { d: "12/7 (二) Day 28", t: "飛往洛杉磯過境休息", e: "Fly to Los Angeles (PTY ➔ LAX)", c: [33.94, -118.41], desc: "搭 Copa Airlines 直飛洛杉磯（約 7 小時），入境後入住機場周邊過境飯店休息一晚，緩衝長途轉機壓力。" },
+      { d: "12/8 (三) Day 29", t: "飛返台灣", e: "Return to Taiwan (LAX ➔ TPE)", c: [25.08, 121.23], desc: "搭跨太平洋航班返台，跨越國際換日線，於 12/09 晚間或 12/10 清晨平安抵達。" }
+    ];
+
+    const map = L.map('map').setView([-18, -85], 3);
+    L.tileLayer('https://{s}about:sanitized{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap © CARTO' }).addTo(map);
+    L.polyline(itineraryData.map(i => i.c), { color: '#1F4E3D', weight: 2.5, dashArray: '6, 8', opacity: 0.75 }).addTo(map);
+
+    const listEl = document.getElementById('itineraryList');
+    itineraryData.forEach(item => {
+      const m = L.circleMarker(item.c, { radius: 6, fillColor: '#B87D4B', color: '#FFF', weight: 2, fillOpacity: 0.9 }).addTo(map).bindPopup(item.d + ' - ' + item.t);
+      const card = document.createElement('div');
+      card.className = 'day-card';
+      card.innerHTML = '<div class="day-meta">' + item.d + '</div><h3>' + item.t + '</h3><div class="day-en">' + item.e + '</div><div class="day-desc">' + item.desc + '</div>' + (item.note ? '<div class="day-note">' + item.note + '</div>' : '');
+      card.onclick = () => {
+        document.querySelectorAll('.day-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        map.flyTo(item.c, 6, { duration: 1.2 });
+        m.openPopup();
+      };
+      listEl.appendChild(card);
+    });
+
+    const budgetData = [
+      { t: "長途／國際機票（選填）", d: "依出發地 · 從台北出發的概估：台北 ⇄ 洛杉磯 ⇄ 美洲長途航段；朋友從其他城市（如雪梨）出發請自行規劃", min: 60000, max: 80000, on: false },
+      { t: "聖地牙哥：抵達與歡迎晚餐（1 晚）", d: "11/12 · 住宿 1 晚（Lastarria 街區）、餐飲與交通", min: 4900, max: 6300, on: true },
+      { t: "巴塔哥尼亞：百內國家公園（5 天 4 夜）", d: "11/13–11/17 · 聖地牙哥 ⇄ 蓬塔阿雷納斯機票、GoChile 百內＋冰河＋企鵝島導覽方案（估算，待詢價）、巴塔哥尼亞住宿 4 晚、返回聖地牙哥當晚住宿 1 晚、其餘餐飲", min: 56900, max: 81200, on: true },
+      { t: "聖地牙哥：復活節島前（1 晚）", d: "11/18 · 歷史中心與前哥倫布藝術博物館、住宿 1 晚、餐飲", min: 4900, max: 6300, on: true },
+      { t: "復活節島（5 天 4 夜）", d: "11/19–11/23 · 聖地牙哥 ⇄ 復活節島機票、住宿 4 晚、兩日導覽＋日出 $250、國家公園門票 $80、餐飲", min: 46500, max: 62100, on: true },
+      { t: "聖地牙哥與瓦爾帕萊索：復活節島後（2 晚）", d: "11/23–11/24 · 住宿 2 晚、瓦爾帕萊索一日遊 $75、餐飲與交通", min: 12200, max: 15100, on: true },
+      { t: "厄瓜多簽證（僅台灣護照需要）", d: "出發前辦理 · 持台灣護照入境厄瓜多須先辦簽證，約 NT$16,000–21,000；多數其他國籍免簽，不需要請取消勾選", min: 16000, max: 21000, on: false },
+      { t: "基多（2 晚）", d: "11/25–11/26 · 聖地牙哥 ➔ 基多機票、住宿 2 晚、一日遊 $95、餐飲", min: 21000, max: 30400, on: false },
+      { t: "加拉巴哥與瓜亞基爾（6 天 5 夜）", d: "11/27–12/02 · 基多 ➔ 加拉巴哥 ➔ 瓜亞基爾機票、Nature Galapagos 六天五夜方案 $1,649–1,944（依人數）、公園門票 $200、管制卡 $20、巴士與水上計程車約 $20、瓜亞基爾 1 晚、其餘餐飲", min: 81500, max: 100900, on: false },
+      { t: "巴拿馬（4 晚）", d: "12/03–12/07 · 瓜亞基爾 ➔ 巴拿馬市機票、住宿 4 晚、門票與小費約 $50、餐飲", min: 26000, max: 36700, on: false }
+    ];
+
+    const budgetEl = document.getElementById('budgetItems');
+    const totalEl = document.getElementById('totalDisplay');
+    function calc() {
+      let min = 0, max = 0;
+      document.querySelectorAll('.b-chk').forEach(c => { if (c.checked) { min += +c.dataset.min; max += +c.dataset.max; } });
+      totalEl.textContent = min === 0 ? 'NT$0' : 'NT$' + min.toLocaleString() + ' – ' + max.toLocaleString();
+    }
+    budgetData.forEach((b, i) => {
+      const div = document.createElement('div');
+      div.className = 'budget-item';
+      div.innerHTML = '<div class="budget-left"><input type="checkbox" class="b-chk" id="c' + i + '" data-min="' + b.min + '" data-max="' + b.max + '" ' + (b.on ? 'checked' : '') + '><label for="c' + i + '" style="cursor:pointer;"><div class="budget-title">' + b.t + '</div><div class="budget-detail">' + b.d + '</div></label></div><div class="budget-price">NT$' + b.min.toLocaleString() + '<br>– ' + b.max.toLocaleString() + '</div>';
+      budgetEl.appendChild(div);
+    });
+    document.querySelectorAll('.b-chk').forEach(c => c.onchange = calc);
+    calc();
+  </script>
+</body>
+</html>
+
+
+
+
+
+  
